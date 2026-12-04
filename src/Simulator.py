@@ -24,7 +24,7 @@ font_large = pygame.font.SysFont("Consolas", 36, bold=True)
 font_medium = pygame.font.SysFont("Arial", 22, bold=True)
 font_small = pygame.font.SysFont("Arial", 16)
 
-# --- 1. PHYSICS AND DYNAMICS PARAMETERS ---
+#--- 1. Physics and Dynamics Parameters
 MASSA_CARRO = 1240.0         # kg
 RAIO_PNEU = 0.32              # meters (wheel radius)
 FINAL_DRIVE = 3.27            # Final drive ratio
@@ -120,7 +120,7 @@ while True:
                 ctrl_pressionado = False
                 marcha_atual, shifter_pos_travada = encontrar_marcha_mais_proxima(mouse_pos)
 
-    # Embreagem: solta quando CTRL está pressionado, engata quando solta
+    # Clutch: disengages when CTRL is held down, engages when released
     if ctrl_pressionado:
         clutch_engagement = max(0.0, clutch_engagement - CLUTCH_DISENGAGE_SPEED * dt)
     else:
@@ -136,7 +136,7 @@ while True:
     else:
         forca_trativa = 0.0
 
-    # Resistência aerodinâmica e de rolamento opostas ao sentido do movimento
+    # Aerodynamic and rolling resistance opposing the direction of motion
     if abs(car_velocity) > 0.01:
         sinal_vel = 1.0 if car_velocity > 0 else -1.0
         f_aero = C_AERODINAMICO * (car_velocity ** 2) * sinal_vel
@@ -155,7 +155,7 @@ while True:
         if marcha_atual == 'N' or not motor_ligado or clutch_engagement < 0.1:
             car_velocity = 0.0
 
-    # --- 5. Rotational Kinematics Synchronization ---
+    # --- 5. Rotational Kinematics Synchronization 
     if motor_ligado:
         if marcha_atual != 'N' and clutch_engagement > 0.0:
             rpm_transmissao = (abs(car_velocity) * 60.0 * abs(relacao_atual) * FINAL_DRIVE) / (2.0 * math.pi * RAIO_PNEU)
@@ -191,7 +191,7 @@ while True:
         if engine_rpm >= RPM_MAX:
             engine_rpm = RPM_MAX - 180.0
 
-    # --- 6. Optimized Graphical Rendering ---
+    # --- 6. Optimized Graphical Rendering 
     screen.fill(COLOR_BG)
     velocidade_kmh = car_velocity * 3.6
 
